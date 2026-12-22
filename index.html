@@ -6,11 +6,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+Myanmar:wght@400;700&family=Noto+Sans+SC:wght@700&family=Noto+Sans+Thai:wght@700&family=Noto+Sans+JP:wght@700&family=Noto+Sans+KR:wght@700&family=Anton&family=Poppins:wght@700&display=swap" rel="stylesheet">
 <style>
 /* Layout: sticky top bar; left = video, transport, timeline; right = tabbed inspector (Subtitles, Sound, Style, Effects, Export). One column under 980px. */
-:root{--bg:#eceff1;--panel:#ffffff;--panel2:#f3f5f6;--line:#d5dce0;--ink:#11181c;--mute:#566670;--jade:#0c8a73;--jade-ink:#ffffff;--jade-soft:#d8f0ea;--gold:#9a6408;--gold-soft:#f6e8c8;--bad:#c0392b;--stage:#0a0d10;--wave:#7b8b94;--cue:#0c8a73;--voicec:#d99a1e;--head:#e0453a;--shade:rgba(8,12,16,.38);
+:root{--bg:#eceff1;--panel:#ffffff;--panel2:#f3f5f6;--line:#d5dce0;--ink:#11181c;--mute:#566670;--jade:#0c8a73;--jade-ink:#ffffff;--jade-soft:#d8f0ea;--gold:#9a6408;--gold-soft:#f6e8c8;--bad:#c0392b;--stage:#0a0d10;--wave:#7b8b94;--cue:#0c8a73;--voicec:#d99a1e;--head:#e0453a;--blurc:#6d4fd6;--shade:rgba(8,12,16,.38);
  --ui:'Manrope','Noto Sans Myanmar',system-ui,-apple-system,'Segoe UI',sans-serif;--r:12px;--r2:8px;
  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1014;--panel:#141a20;--panel2:#1a222a;--line:#27323b;--ink:#e8eef2;--mute:#8d9ca7;--jade:#2fc2a4;--jade-ink:#05201a;--jade-soft:#10382f;--gold:#e8b04a;--gold-soft:#3a2d12;--bad:#ff6b5d;--stage:#000;--wave:#5f707b;--cue:#2fc2a4;--voicec:#e8b04a;--head:#ff6b5d;--shade:rgba(0,0,0,.55);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c1014;--panel:#141a20;--panel2:#1a222a;--line:#27323b;--ink:#e8eef2;--mute:#8d9ca7;--jade:#2fc2a4;--jade-ink:#05201a;--jade-soft:#10382f;--gold:#e8b04a;--gold-soft:#3a2d12;--bad:#ff6b5d;--stage:#000;--wave:#5f707b;--cue:#2fc2a4;--voicec:#e8b04a;--head:#ff6b5d;--shade:rgba(0,0,0,.55);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1014;--panel:#141a20;--panel2:#1a222a;--line:#27323b;--ink:#e8eef2;--mute:#8d9ca7;--jade:#2fc2a4;--jade-ink:#05201a;--jade-soft:#10382f;--gold:#e8b04a;--gold-soft:#3a2d12;--bad:#ff6b5d;--stage:#000;--wave:#5f707b;--cue:#2fc2a4;--voicec:#e8b04a;--head:#ff6b5d;--blurc:#a78bfa;--shade:rgba(0,0,0,.55);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1014;--panel:#141a20;--panel2:#1a222a;--line:#27323b;--ink:#e8eef2;--mute:#8d9ca7;--jade:#2fc2a4;--jade-ink:#05201a;--jade-soft:#10382f;--gold:#e8b04a;--gold-soft:#3a2d12;--bad:#ff6b5d;--stage:#000;--wave:#5f707b;--cue:#2fc2a4;--voicec:#e8b04a;--head:#ff6b5d;--blurc:#a78bfa;--shade:rgba(0,0,0,.55);color-scheme:dark}
 *{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--ui);min-height:100vh;overflow-x:hidden}
 [hidden]{display:none!important}
@@ -68,10 +68,10 @@ code{background:var(--panel2);padding:1px 5px;border-radius:5px;font-size:12px}
 .play .i2{display:none}.play.pl .i1{display:none}.play.pl .i2{display:block}
 .tc{font-variant-numeric:tabular-nums;font-weight:700}
 .sp{flex:1}
-#tl{display:block;width:100%;height:104px;border-radius:var(--r2);border:1px solid var(--line);cursor:ew-resize;touch-action:none}
+#tl{display:block;width:100%;height:136px;border-radius:var(--r2);border:1px solid var(--line);cursor:ew-resize;touch-action:none}
 .legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mute)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.k{width:12px;height:8px;border-radius:2px;display:inline-block}.k.wave{background:var(--wave)}.k.cue{background:var(--cue)}.k.vc{background:var(--voicec)}
+.k{width:12px;height:8px;border-radius:2px;display:inline-block}.k.wave{background:var(--wave)}.k.cue{background:var(--cue)}.k.vc{background:var(--voicec)}.k.bl{background:var(--blurc)}
 /* inspector */
 .insp{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);min-width:0}
 @media(min-width:981px){.insp{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));max-height:calc(100vh - 84px);overflow:auto}}
@@ -109,6 +109,9 @@ details{margin:8px 0}summary{cursor:pointer;color:var(--mute);font-weight:600;pa
 input.hx{width:92px;flex:none}
 .li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
 #bl .r label{font-size:12px}
+.li.sel{background:var(--jade-soft);border-radius:8px;padding-left:8px;padding-right:8px}
+input.tm{width:80px;min-height:32px;padding:4px 8px;font-variant-numeric:tabular-nums}
+.nudge{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 /* other pages */
 .page{max-width:820px;margin:8px auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .page h2{margin:0 0 6px;font-size:20px;letter-spacing:-.01em}
@@ -121,7 +124,7 @@ input.hx{width:92px;flex:none}
 </style></head><body>
 <header class="top">
  <div class="brand"><span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 10v4M9.5 6v12M14.5 9v6M19 11v2"/></svg></span>Recap Studio</div>
- <nav aria-label="Pages"><button data-t="studio" class="on">Studio</button><button data-t="sc">Script</button><button data-t="keys">Settings</button><button data-t="about">About</button></nav>
+ <nav aria-label="Pages"><button data-t="studio" class="on">Studio</button><button data-t="keys">Settings</button><button data-t="about">About</button></nav>
  <div class="tools"><button class="b sm ghost" id="swap" hidden title="Choose a different video"><span id="fname"></span></button><button class="ib" id="theme" aria-label="Switch between light and dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></div>
 </header>
 <main>
@@ -143,7 +146,8 @@ input.hx{width:92px;flex:none}
    </div>
    <input id="seek" type="range" min="0" max="1000" value="0" hidden>
    <canvas id="tl" aria-label="Timeline. Click or drag to move the playhead."></canvas>
-   <div class="legend"><span><i class="k wave"></i>Original sound</span><span><i class="k cue"></i>Subtitles</span><span><i class="k vc"></i>Voice</span><span id="trl"></span></div>
+   <div class="legend"><span><i class="k wave"></i>Original sound</span><span><i class="k bl"></i>Blur</span><span><i class="k cue"></i>Subtitles</span><span><i class="k vc"></i>Voice</span><span id="trl"></span></div>
+   <div class="hint">Drag a bar on the timeline to move it. Drag its left or right end to change when it starts or ends.</div>
   </div>
   <aside class="insp">
    <div class="ptabs" role="tablist">
@@ -164,6 +168,7 @@ input.hx{width:92px;flex:none}
     <div class="sec"><h3>Subtitle text</h3>
      <textarea id="srtx" aria-label="Subtitles in SRT format" placeholder="1&#10;00:00:01,000 --> 00:00:04,000&#10;Your caption"></textarea>
      <div class="r"><button class="b sm" id="addc">+ Cue at playhead</button><button class="b sm" id="copy">Copy SRT</button></div>
+     <div class="r nudge"><label>Move all subtitles</label><button class="b sm" data-shift="-1">-1 s</button><button class="b sm" data-shift="-0.1">-0.1 s</button><button class="b sm" data-shift="0.1">+0.1 s</button><button class="b sm" data-shift="1">+1 s</button></div>
      <div class="r"><label for="lang">Translate to</label><select id="lang"><option selected>Burmese</option><option>English</option><option>Chinese</option><option>Thai</option><option>Japanese</option><option>Korean</option><option>Spanish</option></select><button class="b sm p" id="tgo">Translate</button><span id="ts" class="mu"></span></div>
      <details><summary>Use my own script for the timed cues</summary><textarea id="lines" style="min-height:90px" placeholder="One subtitle per line"></textarea><div class="r"><button class="b sm" id="fill">Put lines into cues</button></div></details>
     </div>
@@ -177,23 +182,27 @@ input.hx{width:92px;flex:none}
      <div class="hint">Remove deletes the original audio from the preview and the exported MP4.</div>
     </div>
     <div class="sec"><h3>Burmese voice</h3>
-     <div class="hint">Reads each subtitle aloud at its start time. Needs a Gemini key (Settings) and internet. Subtitles should be in Burmese.</div>
+     <div class="hint">Reads your Burmese subtitles aloud. Needs a Gemini key in Settings.</div>
      <div class="r"><label for="vvoice">Voice</label><select id="vvoice"><option value="Kore">Kore · firm</option><option value="Charon">Charon · informative</option><option value="Puck">Puck · upbeat</option><option value="Zephyr">Zephyr · bright</option><option value="Fenrir">Fenrir · excitable</option><option value="Aoede">Aoede · breezy</option><option value="Sulafat">Sulafat · warm</option><option value="Gacrux">Gacrux · mature</option><option value="Algenib">Algenib · gravelly</option><option value="Achird">Achird · friendly</option></select></div>
-     <div class="field"><label for="vstyle">Speaking style (optional)</label><input id="vstyle" type="text" value="clear and engaging, like a movie recap narrator"></div>
-     <div class="r"><button class="b p" id="vgen">Generate Burmese voice</button><button class="b" id="vtest">Test voice</button><button class="b" id="vstop" hidden>Stop</button></div>
+     <div class="r"><button class="b p" id="vgen">Generate Burmese voice</button><button class="b" id="vstop" hidden>Stop</button></div>
+     <div class="hint" id="vplan"></div>
      <div class="bar vc"><i id="vb"></i></div>
      <div class="hint" id="vstat">No voice yet.</div>
      <div class="warn" id="vwarn" hidden></div><span class="badge" id="vstale" hidden>Subtitles changed. Generate the voice again.</span>
-     <div class="r"><label class="chk"><input type="checkbox" id="vfit" checked>Speed up a line a little when it is too long for its subtitle</label></div>
+     <label for="vvol">Voice volume</label>
      <div class="lv"><input id="vvol" type="range" min="0" max="200" value="100" aria-label="Voice volume"><output id="vvolv">100%</output></div>
-     <div class="hint">Voice volume</div>
      <div class="r"><label class="chk"><input type="checkbox" id="vduck" checked>Lower the original while the voice speaks</label></div>
-     <div class="lv"><input id="vduckl" type="range" min="0" max="80" value="20" aria-label="Original level while the voice speaks"><output id="vduckv">20%</output></div>
-     <div class="hint">Original level while the voice speaks</div>
-     <details><summary>Use my own voice file instead</summary><div class="r"><input id="vfile" type="file" accept="audio/*"></div><div class="r"><label for="voff">Starts at (seconds)</label><input id="voff" type="number" value="0" min="0" step="0.5" style="width:90px"><button class="b sm" id="vclear">Remove voice</button></div></details>
-    </div>
-    <div class="sec"><h3>Output level</h3><div class="meter" aria-hidden="true" id="meter"><i></i></div><div class="hint">Plays while the video plays. Loud parts above full scale are limited.</div>
-     <details><summary>Device voice preview (not saved in the export)</summary><div class="r"><label class="chk"><input type="checkbox" id="dub">Speak subtitles with this device's voice while playing</label></div><div class="r"><select id="voice" aria-label="Device voice"></select><label for="rate">Rate</label><input id="rate" type="range" min="0.7" max="1.6" step=".05" value="1" style="width:120px"></div></details>
+     <details><summary>More voice options</summary>
+      <div class="r"><label for="vmode">Timing</label><select id="vmode"><option value="group" selected>Saves quota: up to 4 lines per request</option><option value="line">Exact timing: one request per line</option></select></div>
+      <div class="field"><label for="vstyle">Speaking style</label><input id="vstyle" type="text" value="clear and engaging, like a movie recap narrator"></div>
+      <label for="vduckl">Original level while the voice speaks</label>
+      <div class="lv"><input id="vduckl" type="range" min="0" max="80" value="20" aria-label="Original level while the voice speaks"><output id="vduckv">20%</output></div>
+      <div class="r"><button class="b sm" id="vtest">Test voice</button><button class="b sm" id="vcc">Clear saved voices</button></div>
+      <div class="hint">Use my own voice file</div>
+      <div class="r"><input id="vfile" type="file" accept="audio/*"></div><div class="r"><label for="voff">Starts at (seconds)</label><input id="voff" type="number" value="0" min="0" step="0.5" style="width:90px"><button class="b sm" id="vclear">Remove voice</button></div>
+      <div class="hint">Device voice preview (not saved in the export)</div>
+      <div class="r"><label class="chk"><input type="checkbox" id="dub">Speak subtitles with this device's voice while playing</label></div><div class="r"><select id="voice" aria-label="Device voice"></select><label for="rate">Rate</label><input id="rate" type="range" min="0.7" max="1.6" step=".05" value="1" style="width:120px"></div>
+     </details>
     </div>
    </div>
 
@@ -201,6 +210,12 @@ input.hx{width:92px;flex:none}
     <div class="sec"><h3>Subtitle text</h3>
      <div class="r"><select id="font" aria-label="Font"><option selected>Noto Sans Myanmar</option><option>Noto Sans SC</option><option>Noto Sans Thai</option><option>Noto Sans JP</option><option>Noto Sans KR</option><option>Poppins</option><option>Anton</option></select><label for="fs">Size</label><input id="fs" type="range" min="3" max="12" value="6" step=".5" style="width:110px"></div>
      <label>Quick styles</label><div class="st" id="styles"></div>
+    </div>
+    <div class="sec"><h3>Position</h3>
+     <div class="hint">Drag the subtitle on the video, or use the sliders. Pause on a subtitle first.</div>
+     <label for="spx">Left / right</label><div class="lv"><input id="spx" type="range" min="0" max="100" value="50"><output id="spxv">50%</output></div>
+     <label for="spy">Up / down</label><div class="lv"><input id="spy" type="range" min="8" max="98" value="93"><output id="spyv">93%</output></div>
+     <div class="presets"><button class="b sm" data-sp="top">Top</button><button class="b sm" data-sp="middle">Middle</button><button class="b sm" data-sp="bottom">Bottom</button><button class="b sm" data-sp="reset">Reset</button></div>
     </div>
     <div class="sec"><h3>Colours</h3>
      <div class="r"><label for="fc" style="min-width:84px">Text</label><input type="color" id="fc" value="#ffffff"><input class="hx" data-hex="fc" value="#ffffff" maxlength="7" aria-label="Text hex colour"></div><div class="sw" data-for="fc"></div>
@@ -212,8 +227,8 @@ input.hx{width:92px;flex:none}
    <div class="pane" id="p-fx">
     <div class="sec"><h3>Blur</h3>
      <div class="r"><label class="chk"><input type="radio" name="bm" value="box" checked>Box (drag)</label><label class="chk"><input type="radio" name="bm" value="band">Band</label><button class="b sm" id="addband">+ Band here</button></div>
-     <div class="hint">Box: drag a rectangle on the video. Band: drag up or down for a full-width strip, or drag an existing band to move it. New blurs use the length and strength below.</div>
-     <div class="r"><label for="bdur">Length (s)</label><input id="bdur" type="number" value="5" min="1" style="width:80px"><label for="bstr">Strength</label><input id="bstr" type="range" min="4" max="40" value="18" style="width:100px"></div><div id="bl"></div>
+     <div class="hint">Box: drag a rectangle on the video. Band: drag up or down for a full-width strip, or drag an existing band to move it. New blurs use the settings below. Drag their bars on the timeline to change when they start and end. Hold Shift to draw over a subtitle.</div>
+     <div class="r"><label for="bdur">Lasts</label><select id="bdur"><option value="all">Whole video</option><option value="end">Until the end</option><option value="3">3 seconds</option><option value="5" selected>5 seconds</option><option value="10">10 seconds</option><option value="30">30 seconds</option></select><label for="bstr">Strength</label><input id="bstr" type="range" min="4" max="40" value="18" style="width:100px"></div><div id="bl"></div>
     </div>
     <div class="sec"><h3>Logo or watermark</h3>
      <div class="r"><input type="file" id="logo" accept="image/*"><button class="b sm" id="rlogo" disabled>Remove logo</button></div>
@@ -238,13 +253,9 @@ input.hx{width:92px;flex:none}
  </div>
 </section>
 
-<section id="sc" class="tab"><div class="page"><h2>Recap script and hooks</h2><div class="hint">Writes three opening hooks and a timed recap script with Gemini or Claude.</div>
- <div class="r"><input id="mv" type="text" placeholder="Movie title or plot notes" style="flex:1;min-width:200px" aria-label="Movie title or plot notes"><select id="sl" aria-label="Script language"><option selected>Burmese</option><option>English</option><option>Chinese</option><option>Thai</option></select></div>
- <div class="r"><button class="b p" id="sgo">Generate</button><span id="ss" class="mu"></span></div><textarea id="sout" style="min-height:300px" aria-label="Generated script" placeholder="3 hooks and a timed recap script appear here"></textarea></div></section>
-
 <section id="keys" class="tab"><div class="page"><h2>Settings</h2>
  <div class="hint">Enter one key or both. Keys stay in this browser only (<code>localStorage</code>).</div>
- <div class="hint"><b>Gemini:</b> subtitles from audio, translation, scripts and the Burmese voice.<br><b>AssemblyAI:</b> speech to text with timestamps, then translation.</div>
+ <div class="hint"><b>Gemini:</b> subtitles from audio, translation and the Burmese voice.<br><b>AssemblyAI:</b> speech to text with timestamps, then translation.</div>
  <div class="field"><label for="gkey">Gemini API key</label><input id="gkey" type="password" placeholder="AIza..." autocomplete="off"></div>
  <div class="field"><label for="akey">AssemblyAI API key (optional)</label><input id="akey" type="password" placeholder="AssemblyAI API key" autocomplete="off"></div>
  <div class="field"><label for="gmodel">Gemini text model</label><input id="gmodel" type="text" value="gemini-2.5-flash"></div>
@@ -329,24 +340,44 @@ let peaks=null;
 async function loadWave(f){peaks=null;try{if(f.size>7e8)return;const a=await getAudio16(f);if(f!==srcFile)return;const n=1200,step=Math.max(1,Math.floor(a.length/n)),p=new Float32Array(n);let mx=1e-6;
  for(let i=0;i<n;i++){let m=0;for(let j=i*step,e=Math.min(a.length,j+step);j<e;j+=8){const v=Math.abs(a[j]);if(v>m)m=v}p[i]=m;if(m>mx)mx=m}
  for(let i=0;i<n;i++)p[i]=Math.sqrt(p[i]/mx);peaks=p}catch{peaks=null}}
-const TL=$('#tl'),tx=TL.getContext('2d');let TLC=null,tlf=0;
-function readTLC(){const s=getComputedStyle(document.documentElement),g=n=>s.getPropertyValue(n).trim();TLC={wave:g('--wave'),cue:g('--cue'),voice:g('--voicec'),head:g('--head'),shade:g('--shade'),back:g('--panel2'),bad:g('--bad'),jade:g('--jade')}}
+const TL=$('#tl'),tx=TL.getContext('2d');let TLC=null,tlf=0,selB=-1,selC=-1,tlg=null;
+function readTLC(){const s=getComputedStyle(document.documentElement),g=n=>s.getPropertyValue(n).trim();TLC={wave:g('--wave'),cue:g('--cue'),voice:g('--voicec'),head:g('--head'),shade:g('--shade'),back:g('--panel2'),bad:g('--bad'),jade:g('--jade'),blur:g('--blurc'),ink:g('--ink')}}
+const LANE={blur:[.38,.15],sub:[.57,.17],voice:[.78,.17]};
 function drawTL(t){const d=V.duration;if(!d||!isFinite(d)||!TL.offsetParent)return;if(!TLC||tlf++%45===0)readTLC();
  const dpr=window.devicePixelRatio||1,r=TL.getBoundingClientRect(),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(!W||!H)return;if(TL.width!==W||TL.height!==H){TL.width=W;TL.height=H}
- const X=s=>s/d*W,wh=H*.5,sy=H*.58,sh=H*.16,vy=H*.8,vh=H*.16;
+ const X=s=>s/d*W,wh=H*.34;
  tx.clearRect(0,0,W,H);tx.fillStyle=TLC.back;tx.fillRect(0,0,W,H);
- if(peaks){tx.globalAlpha=origKeep()?.9:.25;tx.fillStyle=TLC.wave;const n=peaks.length;for(let i=0;i<n;i++){const h=Math.max(1,peaks[i]*wh*.9);tx.fillRect(i*W/n,(wh-h)/2+H*.03,Math.max(1,W/n-.4),h)}tx.globalAlpha=1}
- cues.forEach(q=>{tx.globalAlpha=PH.test(q.t)?.35:.95;tx.fillStyle=TLC.cue;tx.fillRect(X(q.s),sy,Math.max(2,X(q.e)-X(q.s)-1),sh)});
- VO.base.forEach(c=>{tx.globalAlpha=.95;tx.fillStyle=TLC.voice;const w=Math.max(2,c.dur/d*W-1);tx.fillRect(X(c.s),vy,w,vh);if(c.over){tx.strokeStyle=TLC.bad;tx.lineWidth=2*dpr;tx.strokeRect(X(c.s),vy,w,vh)}});
- tx.globalAlpha=1;tx.fillStyle=TLC.shade;tx.fillRect(0,0,X(tin),H);tx.fillRect(X(tout),0,W-X(tout),H);
+ if(peaks){tx.globalAlpha=origKeep()?.9:.25;tx.fillStyle=TLC.wave;const n=peaks.length;for(let i=0;i<n;i++){const h=Math.max(1,peaks[i]*wh*.9);tx.fillRect(i*W/n,(wh-h)/2+H*.01,Math.max(1,W/n-.4),h)}tx.globalAlpha=1}
+ const bar=(x0,x1,y,hh,col,alpha,sel,handles)=>{const w=Math.max(3,x1-x0-1);tx.globalAlpha=alpha;tx.fillStyle=col;tx.fillRect(x0,y,w,hh);tx.globalAlpha=1;
+  if(handles&&w>10*dpr){tx.fillStyle='rgba(255,255,255,.75)';tx.fillRect(x0,y,3*dpr,hh);tx.fillRect(x0+w-3*dpr,y,3*dpr,hh)}
+  if(sel){tx.strokeStyle=TLC.ink;tx.lineWidth=2*dpr;tx.strokeRect(x0+dpr,y+dpr,w-2*dpr,hh-2*dpr)}};
+ let y=LANE.blur[0]*H,hh=LANE.blur[1]*H;blurs.forEach((b,i)=>bar(b.whole?0:X(b.s),b.whole?W:X(b.e),y,hh,TLC.blur,.85,i===selB,!b.whole));
+ y=LANE.sub[0]*H;hh=LANE.sub[1]*H;cues.forEach((q,i)=>bar(X(q.s),X(q.e),y,hh,TLC.cue,PH.test(q.t)?.4:.95,i===selC,true));
+ y=LANE.voice[0]*H;hh=LANE.voice[1]*H;VO.base.forEach(c=>{bar(X(c.s),X(c.s+c.dur),y,hh,TLC.voice,.95,false,false);if(c.over){tx.strokeStyle=TLC.bad;tx.lineWidth=2*dpr;tx.strokeRect(X(c.s),y,Math.max(3,c.dur/d*W-1),hh)}});
+ tx.fillStyle=TLC.shade;tx.fillRect(0,0,X(tin),H);tx.fillRect(X(tout),0,W-X(tout),H);
  tx.fillStyle=TLC.jade;tx.fillRect(X(tin)-dpr,0,2*dpr,H);tx.fillRect(X(tout)-dpr,0,2*dpr,H);
  tx.fillStyle=TLC.head;tx.fillRect(X(t)-dpr,0,2*dpr,H)}
-let tlDrag=false;const tlSeek=e=>{const r=TL.getBoundingClientRect();if(V.duration)V.currentTime=clamp((e.clientX-r.left)/r.width,0,1)*V.duration};
-TL.onpointerdown=e=>{TL.setPointerCapture(e.pointerId);tlDrag=true;tlSeek(e)};TL.onpointermove=e=>{if(tlDrag)tlSeek(e)};TL.onpointerup=TL.onpointercancel=()=>{tlDrag=false};
+const tlSeek=e=>{const r=TL.getBoundingClientRect();if(V.duration)V.currentTime=clamp((e.clientX-r.left)/r.width,0,1)*V.duration};
+function tlHit(e){const r=TL.getBoundingClientRect(),d=V.duration;if(!d)return null;const x=e.clientX-r.left,y=(e.clientY-r.top)/r.height,X=s=>s/d*r.width;
+ const test=(arr,lane)=>{const L=LANE[lane];if(y<L[0]-.03||y>L[0]+L[1]+.03)return null;
+  for(let i=arr.length-1;i>=0;i--){const b=arr[i],w=lane==='blur'&&b.whole,s=w?0:X(b.s),en=w?r.width:X(b.e);if(x>=s-4&&x<=en+4){const hz=Math.min(10,(en-s)/3);return{lane,i,mode:w?'sel':x<=s+hz?'l':x>=en-hz?'r':'move'}}}return null};
+ return test(blurs,'blur')||test(cues,'sub')}
+const markSel=()=>document.querySelectorAll('#bl .li').forEach((el,i)=>el.classList.toggle('sel',i===selB));
+TL.onpointerdown=e=>{TL.setPointerCapture(e.pointerId);const h=tlHit(e);
+ if(h&&h.mode!=='sel'){const arr=h.lane==='blur'?blurs:cues;tlg={...h,x0:e.clientX,o:{s:arr[h.i].s,e:arr[h.i].e},moved:false};
+  if(h.lane==='blur'){selB=h.i;selC=-1;document.querySelector('.ptab[data-p=p-fx]').click();renderBlurs()}else{selC=h.i;selB=-1;markSel()}}
+ else{if(h){selB=h.i;selC=-1;document.querySelector('.ptab[data-p=p-fx]').click();renderBlurs()}else{selB=selC=-1;markSel()}tlg={seek:1};tlSeek(e)}};
+TL.onpointermove=e=>{if(!tlg){const h=tlHit(e);TL.style.cursor=!h||h.mode==='sel'?'ew-resize':h.mode==='move'?'grab':'col-resize';return}
+ if(tlg.seek){tlSeek(e);return}
+ if(Math.abs(e.clientX-tlg.x0)>3)tlg.moved=true;if(!tlg.moved)return;
+ const d=V.duration,r=TL.getBoundingClientRect(),dt=(e.clientX-tlg.x0)/r.width*d,arr=tlg.lane==='blur'?blurs:cues,b=arr[tlg.i],o=tlg.o,q=v=>Math.round(v*20)/20,len=o.e-o.s;
+ if(tlg.mode==='move'){const s=clamp(q(o.s+dt),0,Math.max(0,d-len));b.s=s;b.e=s+len}else if(tlg.mode==='l')b.s=clamp(q(o.s+dt),0,o.e-.2);else b.e=clamp(q(o.e+dt),o.s+.2,d);
+ if(tlg.lane==='blur')upd();else $('#srtx').value=toSrt()};
+TL.onpointerup=TL.onpointercancel=e=>{if(tlg&&!tlg.seek){if(tlg.lane==='sub'){const c=cues[tlg.i];cues.sort((a,b)=>a.s-b.s);selC=cues.indexOf(c);$('#srtx').value=toSrt()}if(!tlg.moved)tlSeek(e)}tlg=null};
 function tick(t){
  if(AC&&!fastBusy){const k=ov()*(duckOn()&&voiceAt(t)?duckL():1),n=AC.currentTime;gOrig.gain.setTargetAtTime(k,n,.05);gVoice.gain.setTargetAtTime(vv(),n,.05);
   if(!V.paused){gAn.getByteTimeDomainData(anBuf);let m=0;for(let i=0;i<anBuf.length;i++){const a=Math.abs(anBuf[i]-128);if(a>m)m=a}peakSm=Math.max(m/128,peakSm*.9)}else peakSm*=.85;
-  $('#meter i').style.width=Math.min(100,peakSm*100)+'%'}
+  }
  drawTL(t)}
 
 /* sound controls */
@@ -357,7 +388,6 @@ function applySound(){$('#ovolv').textContent=$('#ovol').value+'%';$('#vvolv').t
  const k=origKeep();$('#ogrp').style.opacity=k?1:.4;$('#ogrp').querySelectorAll('input,button').forEach(x=>x.disabled=!k);$('#vduckl').disabled=!duckOn();updSum()}
 document.querySelectorAll('input[name=orig],#ovol,#vvol,#vduck,#vduckl,#vvoice').forEach(x=>{x.addEventListener('input',applySound);x.addEventListener('change',applySound)});
 document.querySelectorAll('.ps').forEach(b=>b.onclick=()=>{$('#ovol').value=b.dataset.ov;applySound()});
-$('#vfit').addEventListener('change',()=>{if(VO.base.length)setVoice(VO.base,VO.src)});
 
 /* Burmese voice */
 const vmsg=t=>{$('#vstat').textContent=t};
@@ -368,53 +398,100 @@ async function decodeVoice(u8,mime=''){if(u8.length>12&&String.fromCharCode(u8[0
 function trimSilence(b){const d=b.getChannelData(0),n=d.length,th=.012;let a=0,z=n-1;while(a<n&&Math.abs(d[a])<th)a++;while(z>a&&Math.abs(d[z])<th)z--;
  a=Math.max(0,a-Math.round(b.sampleRate*.03));z=Math.min(n-1,z+Math.round(b.sampleRate*.08));if(z-a<b.sampleRate*.08)return b;const o=new AudioBuffer({length:z-a+1,sampleRate:b.sampleRate,numberOfChannels:1});o.getChannelData(0).set(d.subarray(a,z+1));return o}
 class TtsErr extends Error{constructor(m,status){super(m);this.status=status}}
-const errText=async r=>{let t='';try{const j=await r.json();t=j.error?.message||JSON.stringify(j)}catch{t=r.statusText}return 'Gemini '+r.status+': '+String(t).slice(0,160)};
-const netErr=()=>new TtsErr('Could not reach Gemini. Check your internet connection and open this page as a file or website that can call Google APIs.',-1);
+async function apiErr(r){let t='';try{t=await r.text()}catch{}let msg=t;try{msg=JSON.parse(t).error?.message||t}catch{}
+ const e=new TtsErr('Gemini '+r.status+': '+String(msg||r.statusText).slice(0,160),r.status);e.daily=r.status===429&&/PerDay|per day|daily/i.test(t);const rd=/"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/.exec(t);e.retry=rd?Math.ceil(+rd[1]):0;return e}
+const netErr=()=>new TtsErr('Could not reach Gemini. Check your internet connection and open this page from your website (not inside claude.ai).',-1);
+const dayKey=()=>new Date().toISOString().slice(0,10);
+const useCount=()=>{try{const o=JSON.parse(localStorage.getItem('recap_tts_n')||'{}');return o.d===dayKey()?o.n:0}catch{return 0}};
+const bump=()=>{try{localStorage.setItem('recap_tts_n',JSON.stringify({d:dayKey(),n:useCount()+1}))}catch{}};
 async function ttsOnce(text,voice,style){const key=getGeminiKey(),model=getTtsModel();let r;
  const content={type:'text',text};if(style)content.annotations=[{type:'speech_metadata',style}];
- try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/interactions',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({model,input:[{type:'user_input',content:[content]}],response_format:{type:'audio'},generation_config:{speech_config:[{voice}]}})})}catch{throw netErr()}
+ bump();try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/interactions',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({model,input:[{type:'user_input',content:[content]}],response_format:{type:'audio'},generation_config:{speech_config:[{voice}]}})})}catch{throw netErr()}
  if(r.ok){const j=await r.json();let d=null,mime='';for(const s of j.steps||[])if(s.type==='model_output')for(const c of s.content||[])if(c.type==='audio'&&c.data){d=c.data;mime=c.mime_type||''}if(d)return decodeVoice(b64(d),mime)}
- else if(![400,404,405,501].includes(r.status))throw new TtsErr(await errText(r),r.status);
- try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:style?'Say this in a '+style+' voice: '+text:text}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}})})}catch{throw netErr()}
- if(!r.ok)throw new TtsErr(await errText(r),r.status);
+ else if(![400,404,405,501].includes(r.status))throw await apiErr(r);
+ bump();try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:style?'Say this in a '+style+' voice: '+text:text}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}})})}catch{throw netErr()}
+ if(!r.ok)throw await apiErr(r);
  const j=await r.json(),p=(j.candidates?.[0]?.content?.parts||[]).find(x=>x.inlineData?.data)?.inlineData;if(!p)throw new TtsErr('The model returned no audio. Check the voice model name in Settings.',0);
  return decodeVoice(b64(p.data),p.mimeType||'')}
+/* voices already made are kept in this browser, so the same line is never requested twice */
+function idb(){return idb.p||(idb.p=new Promise(res=>{try{const r=indexedDB.open('recapVoice',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch{res(null)}}))}
+async function cget(k){const d=await idb();if(!d)return null;return new Promise(res=>{try{const q=d.transaction('v').objectStore('v').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch{res(null)}})}
+async function cput(k,v){const d=await idb();if(!d)return;try{d.transaction('v','readwrite').objectStore('v').put(v,k)}catch{}}
+async function cclear(){const d=await idb();if(!d)return;await new Promise(res=>{try{const q=d.transaction('v','readwrite').objectStore('v').clear();q.onsuccess=q.onerror=()=>res()}catch{res()}})}
 let vBusy=false,vCancel=false;const vCache=new Map();
-async function ttsRetry(text,voice,style){for(let a=0;;a++){try{return trimSilence(await ttsOnce(text,voice,style))}catch(e){if(!((e.status===429||e.status>=500)&&a<3&&!vCancel))throw e;for(let s=[4,10,20][a];s>0&&!vCancel;s--){vmsg('Waiting '+s+'s for the rate limit…');await new Promise(r=>setTimeout(r,1000))}if(vCancel)throw e}}}
-function setVoice(clips,src){const fit=$('#vfit').checked;
+async function ttsRetry(text,voice,style){for(let a=0;;a++){try{return trimSilence(await ttsOnce(text,voice,style))}catch(e){if(e.daily||!((e.status===429||e.status>=500)&&a<3&&!vCancel))throw e;
+  for(let s=Math.min(70,Math.max(e.retry||0,[4,10,20][a]));s>0&&!vCancel;s--){vmsg('Waiting '+s+'s for the rate limit…');await new Promise(r=>setTimeout(r,1000))}if(vCancel)throw e}}}
+async function getBuf(text,voice,style){const key=getTtsModel()+'|'+voice+'|'+style+'|'+text;let b=vCache.get(key);if(b)return b;
+ const rec=await cget(key);if(rec&&rec.d){b=new AudioBuffer({length:rec.d.length,sampleRate:rec.sr,numberOfChannels:1});b.copyToChannel(rec.d,0);vCache.set(key,b);return b}
+ b=await ttsRetry(text,voice,style);vCache.set(key,b);cput(key,{sr:b.sampleRate,d:b.getChannelData(0).slice()});return b}
+/* one request per group of nearby lines (saves quota) or per line (exact timing) */
+function planGroups(list,mode){if(mode==='line')return list.map(q=>({s:q.s,e:q.e,text:q.t,n:1}));
+ const g=[];let c=null;for(const q of list){if(c&&c.n<4&&c.text.length+q.t.length<=320&&q.s-c.e<=1.5&&q.e-c.s<=22){c.text+=' '+q.t;c.e=q.e;c.n++}else g.push(c={s:q.s,e:q.e,text:q.t,n:1})}return g}
+function setVoice(clips,src){const fit=true;
  clips.forEach((c,k)=>{const nx=clips[k+1];if(src==='ai'){const lim=Math.min(nx?nx.s:Infinity,c.s+(c.e-c.s)*1.6)-c.s;c.rate=fit?clamp(c.buf.duration/Math.max(.3,lim),1,1.45):1}else c.rate=1;c.dur=c.buf.duration/c.rate;c.over=src==='ai'&&!!nx&&c.s+c.dur>nx.s+.05});
  VO.base=clips;VO.src=src;VO.iv=clips.map(c=>[c.s,c.s+c.dur]);VO.sig=src==='ai'?cueSig():'';
  const tot=clips.reduce((a,c)=>a+c.dur,0),over=clips.filter(c=>c.over).length;
- vmsg(clips.length?(src==='ai'?clips.length+' voice lines':'Voice file')+' · '+fmt(tot)+' of speech.':'No voice yet.');
+ vmsg(clips.length?(src==='ai'?clips.length+' voice parts':'Voice file')+' · '+fmt(tot)+' of speech.':'No voice yet.');
  $('#vwarn').hidden=!over;$('#vwarn').textContent=over?over+' line'+(over>1?'s are':' is')+' too long for the time before the next subtitle (red on the timeline). Shorten the text or lengthen the cue, then generate again.':'';
  $('#vstale').hidden=true;startVoice();updSum()}
 const cueSig=()=>cues.map(q=>q.s.toFixed(2)+'|'+q.e.toFixed(2)+'|'+q.t).join('\n');
-setInterval(()=>{$('#vstale').hidden=!(VO.src==='ai'&&VO.base.length&&cueSig()!==VO.sig)},1000);
+const planHint=()=>{const l=cues.filter(q=>q.t.trim()&&!PH.test(q.t)),g=planGroups(l,$('#vmode').value);$('#vplan').textContent=l.length?g.length+' voice request'+(g.length>1?'s':'')+' for '+l.length+' lines (saved lines are free). Used today in this browser: '+useCount()+'.':'Generate or paste subtitles first.'};
+setInterval(()=>{$('#vstale').hidden=!(VO.src==='ai'&&VO.base.length&&cueSig()!==VO.sig);planHint()},1000);planHint();
 const goodCue=q=>q.t.trim()&&!PH.test(q.t);
 async function genVoice(){if(vBusy)return;const list=cues.filter(goodCue);
  if(!list.length){vmsg('No subtitle text yet. Generate or paste subtitles first.');return}
  if(!getGeminiKey()){vmsg('Add your Gemini API key in Settings to generate the voice.');return}
- vBusy=true;vCancel=false;$('#vgen').disabled=true;$('#vtest').disabled=true;$('#vstop').hidden=false;
- const voice=$('#vvoice').value,style=$('#vstyle').value.trim(),clips=[];let done=0,failMsg='';
- try{for(const q of list){if(vCancel)break;const key=voice+'|'+style+'|'+q.t;let buf=vCache.get(key);
-   if(!buf){vmsg('Making voice '+(done+1)+' of '+list.length+'…');try{buf=await ttsRetry(q.t,voice,style);vCache.set(key,buf)}catch(e){failMsg=e.message;break}}
-   clips.push({s:q.s,e:q.e,text:q.t,buf});done++;$('#vb').style.width=done/list.length*100+'%'}}
+ const groups=planGroups(list,$('#vmode').value),voice=$('#vvoice').value,style=$('#vstyle').value.trim(),clips=[];let done=0,fail=null;
+ vBusy=true;vCancel=false;$('#vgen').disabled=true;$('#vtest').disabled=true;$('#vstop').hidden=false;$('#vb').style.width='0';
+ try{for(const g of groups){if(vCancel)break;
+   try{vmsg('Making voice '+(done+1)+' of '+groups.length+'…');clips.push({s:g.s,e:g.e,text:g.text,buf:await getBuf(g.text,voice,style)});done++;$('#vb').style.width=done/groups.length*100+'%'}catch(e){fail=e;break}}}
  finally{vBusy=false;$('#vgen').disabled=false;$('#vtest').disabled=false;$('#vstop').hidden=true}
- if(clips.length){setVoice(clips,'ai');const nonMy=list.filter(q=>!MM.test(q.t)).length;
-  vmsg($('#vstat').textContent+(done<list.length?' Stopped early. Press Generate again to continue; finished lines are kept.':'')+(failMsg?' '+failMsg:'')+(nonMy?' '+nonMy+' subtitle'+(nonMy>1?'s are':' is')+' not Burmese and will be read in '+(nonMy>1?'their':'its')+' own language.':''));
-  if(done===list.length)toast('Burmese voice ready. Press Play to hear it.')}
- else vmsg(failMsg||'Cancelled.')}
+ if(clips.length)setVoice(clips,'ai');
+ const nonMy=list.filter(q=>!MM.test(q.t)).length,tail=nonMy?' '+nonMy+' subtitle'+(nonMy>1?'s are':' is')+' not Burmese and will be read in '+(nonMy>1?'their':'its')+' own language.':'';
+ if(fail&&fail.daily)vmsg('Free voice limit for today is used up. '+done+' of '+groups.length+' parts are saved in this browser. Press Generate again later (or with another key) and it continues from here.'+tail);
+ else if(fail)vmsg((clips.length?$('#vstat').textContent+' ':'')+'Stopped: '+fail.message+(clips.length?' Press Generate again to continue; finished parts are saved.':'')+tail);
+ else if(done<groups.length)vmsg($('#vstat').textContent+' Stopped early. Press Generate again to continue.'+tail);
+ else{vmsg($('#vstat').textContent+tail);toast('Burmese voice ready. Press Play to hear it.')}}
 $('#vgen').onclick=genVoice;$('#vstop').onclick=()=>{vCancel=true};
+$('#vmode').addEventListener('change',planHint);
 $('#vtest').onclick=async()=>{const q=cues.find(goodCue);if(!q){vmsg('Add a subtitle with text first.');return}if(!getGeminiKey()){vmsg('Add your Gemini API key in Settings first.');return}
  $('#vtest').disabled=true;vCancel=false;vmsg('Testing voice…');
- try{const voice=$('#vvoice').value,style=$('#vstyle').value.trim(),key=voice+'|'+style+'|'+q.t;let buf=vCache.get(key);if(!buf){buf=await ttsRetry(q.t,voice,style);vCache.set(key,buf)}
-  if(!audioInit())throw new Error('This browser cannot play the voice.');await AC.resume();const n=AC.createBufferSource();n.buffer=buf;n.connect(gVoice);n.start();vmsg('Playing the first subtitle in '+voice+' ('+buf.duration.toFixed(1)+'s).')}
- catch(e){vmsg(e.message||String(e))}$('#vtest').disabled=false};
+ try{const buf=await getBuf(q.t,$('#vvoice').value,$('#vstyle').value.trim());if(!audioInit())throw new Error('This browser cannot play the voice.');await AC.resume();const n=AC.createBufferSource();n.buffer=buf;n.connect(gVoice);n.start();vmsg('Playing the first subtitle ('+buf.duration.toFixed(1)+'s).')}
+ catch(e){vmsg(e.daily?'Free voice limit for today is used up.':e.message||String(e))}$('#vtest').disabled=false};
+$('#vcc').onclick=async()=>{vCache.clear();await cclear();toast('Saved voices cleared.')};
 $('#vfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;vmsg('Reading voice file…');
  try{const O=window.OfflineAudioContext||window.webkitOfflineAudioContext,buf=await new O(2,1,48000).decodeAudioData(await f.arrayBuffer()),s=Math.max(0,+$('#voff').value||0);setVoice([{s,e:s+buf.duration,text:f.name,buf}],'file');toast('Voice file added.')}
  catch{vmsg('This browser could not read that audio file. Try MP3, WAV or M4A.')}};
 $('#voff').onchange=()=>{if(VO.src==='file'&&VO.base.length){const s=Math.max(0,+$('#voff').value||0);VO.base[0].s=s;setVoice(VO.base,'file')}};
 $('#vclear').onclick=()=>{VO.base=[];VO.iv=[];VO.src='none';VO.sig='';stopVoice();$('#vfile').value='';$('#vb').style.width='0';$('#vwarn').hidden=true;$('#vstale').hidden=true;vmsg('No voice yet.');updSum()};
+
+/* friendly times: m:ss.s */
+const fmtT=t=>{const n=Math.round(Math.max(0,t)*10),mi=Math.floor(n/600),s=(n%600)/10;return mi+':'+s.toFixed(1).padStart(4,'0')};
+function parseT(str){str=String(str).trim().replace(',','.');if(/^\d+(\.\d+)?$/.test(str))return +str;const p=str.split(':');if(p.length<2||p.length>3||p.some(x=>!/^\d+(\.\d+)?$/.test(x)))return NaN;return p.reduce((a,x)=>a*60+ +x,0)}
+function blurSpan(t){const v=$('#bdur').value,d=V.duration;if(v==='all')return{s:0,e:d,whole:true};if(v==='end')return{s:t,e:d};return{s:t,e:Math.min(d,t+ +v)}}
+function renderBlurs(){
+ $('#bl').innerHTML=blurs.length?blurs.map((b,i)=>`<div class="li${i===selB?' sel':''}" data-row="${i}">
+  <div class="r" style="width:100%;margin:0"><b>${b.band?'Band':'Box'} ${i+1}</b><span class="mu">${b.whole?'Whole video':fmtT(b.s)+' to '+fmtT(b.e)}</span><span style="flex:1"></span><button class="b sm" data-d="${i}">Remove</button></div>
+  <label class="chk" style="width:100%"><input type="checkbox" data-i="${i}" data-k="whole"${b.whole?' checked':''}>Blur the whole video</label>
+  ${b.whole?'':`<div class="r" style="width:100%;margin:0"><label>From</label><input class="tm" data-i="${i}" data-k="ts" type="text" inputmode="decimal" value="${fmtT(b.s)}" aria-label="Start time"><button class="b sm" data-a="ts" data-i="${i}" title="Use the playhead position">Now</button><label>To</label><input class="tm" data-i="${i}" data-k="te" type="text" inputmode="decimal" value="${fmtT(b.e)}" aria-label="End time"><button class="b sm" data-a="te" data-i="${i}" title="Use the playhead position">Now</button></div>`}
+  <div class="r" style="width:100%;margin:0"><label>Strength</label><input data-i="${i}" data-k="k" type="range" min="4" max="40" value="${b.k}" style="width:110px">${b.band?`<label>Up/down</label><input data-i="${i}" data-k="y" type="range" min="0" max="98" value="${Math.round(b.y*100)}" style="width:100px"><label>Height</label><input data-i="${i}" data-k="h" type="range" min="2" max="60" value="${Math.round(b.h*100)}" style="width:100px">`:''}</div></div>`).join(''):'<div class="hint">No blur yet. Drag on the video to add one.</div>'}
+$('#bl').addEventListener('click',e=>{const t=e.target.closest('button'),row=e.target.closest('[data-row]');if(row&&!t){selB=+row.dataset.row;markSel()}
+ if(!t)return;if(t.dataset.d!=null){blurs.splice(+t.dataset.d,1);selB=-1;upd();return}
+ if(t.dataset.a){const b=blurs[+t.dataset.i],now=V.currentTime;if(t.dataset.a==='ts')b.s=clamp(now,0,b.e-.2);else b.e=clamp(now,b.s+.2,V.duration);upd()}});
+$('#bl').addEventListener('input',e=>{const d=e.target.dataset,b=blurs[d.i];if(!b||e.target.type!=='range')return;const v=+e.target.value;if(d.k==='k')b.k=v;else if(d.k==='y'||d.k==='h')b[d.k]=v/100});
+$('#bl').addEventListener('change',e=>{const d=e.target.dataset,b=blurs[d.i];if(!b)return;
+ if(d.k==='whole'){b.whole=e.target.checked;upd()}
+ else if(d.k==='ts'||d.k==='te'){const v=parseT(e.target.value);if(isNaN(v)){toast('Type a time like 1:25 or 1:25.5');upd();return}if(d.k==='ts')b.s=clamp(v,0,b.e-.2);else b.e=clamp(v,b.s+.2,V.duration);upd()}});
+document.querySelectorAll('[data-shift]').forEach(b=>b.onclick=()=>{const dl=+b.dataset.shift;if(!cues.length){toast('No subtitles to move yet.');return}
+ cues.forEach(q=>{const len=q.e-q.s;q.s=Math.max(0,Math.round((q.s+dl)*1000)/1000);q.e=q.s+len});$('#srtx').value=toSrt();toast('Subtitles moved '+(dl>0?'later':'earlier')+' by '+Math.abs(dl)+' s')});
+/* subtitle position */
+let spos={x:.5,y:.93},subBox=null,snapOn=false,posUi=0;
+function setSpos(x,y){snapOn=false;x=clamp(x,0,1);y=clamp(y,.08,.98);if(Math.abs(x-.5)<.02){x=.5;snapOn=true}spos={x,y};
+ $('#spx').value=Math.round(x*100);$('#spy').value=Math.round(y*100);$('#spxv').textContent=Math.round(x*100)+'%';$('#spyv').textContent=Math.round(y*100)+'%'}
+$('#spx').addEventListener('input',()=>{posUi=performance.now()+2500;setSpos($('#spx').value/100,spos.y)});
+$('#spy').addEventListener('input',()=>{posUi=performance.now()+2500;setSpos(spos.x,$('#spy').value/100)});
+document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{posUi=performance.now()+2500;const k=b.dataset.sp;setSpos(.5,k==='top'?.2:k==='middle'?.55:.93)});
+function hoverCursor(e){const p=pt(e);cv.style.cursor=subBox&&p.x>=subBox.x0&&p.x<=subBox.x1&&p.y>=subBox.y0&&p.y<=subBox.y1?'move':'crosshair'}
 applySound();
 
 function pick(f){if(!f||!/^video\//.test(f.type)&&!/\.(mp4|mov|webm)$/i.test(f.name)){alert('Please choose an MP4, MOV or WebM video.');return}
@@ -429,11 +506,9 @@ $('#srtx').oninput=e=>{cues=parseSrt(e.target.value)};
 $('#addc').onclick=()=>{const s=V.currentTime;cues.push({s,e:s+3,t:'New caption'});cues.sort((a,b)=>a.s-b.s);$('#srtx').value=toSrt()};
 
 function upd(){$('#trl').textContent=`IN ${fmt(tin)} · OUT ${fmt(tout)} · ${fmt(tout-tin)} kept`;$('#tc').textContent=fmt(V.currentTime)+' / '+fmt(V.duration||0);
- $('#bl').innerHTML=blurs.map((b,i)=>`<div class="li" style="flex-wrap:wrap"><b class="mu">${b.band?'Band':'Box'} ${fmt(b.s)}–${fmt(b.e)}</b><button class="b" data-d="${i}">Remove</button><div class="r" style="width:100%"><label>Start s</label><input data-i="${i}" data-k="s" type="number" step=".5" min="0" value="${b.s.toFixed(1)}" style="width:76px"><label>Length s</label><input data-i="${i}" data-k="len" type="number" step=".5" min=".5" value="${(b.e-b.s).toFixed(1)}" style="width:70px"><label>Blur</label><input data-i="${i}" data-k="k" type="range" min="4" max="40" value="${b.k}" style="width:90px">${b.band?`<label>Up/down</label><input data-i="${i}" data-k="y" type="range" min="0" max="98" value="${Math.round(b.y*100)}" style="width:100px"><label>Height</label><input data-i="${i}" data-k="h" type="range" min="2" max="60" value="${Math.round(b.h*100)}" style="width:100px">`:''}</div></div>`).join('')}
-$('#bl').onclick=e=>{if(e.target.dataset.d!=null){blurs.splice(e.target.dataset.d,1);upd()}};
-$('#bl').oninput=e=>{const d=e.target.dataset,b=blurs[d.i];if(!b)return;const v=+e.target.value;if(d.k==='len')b.e=b.s+Math.max(.5,v);else if(d.k==='s'){const l=b.e-b.s;b.s=Math.max(0,v);b.e=b.s+l}else if(d.k==='k')b.k=v;else b[d.k]=v/100};
+ renderBlurs()}
 const mode=()=>document.querySelector('input[name=bm]:checked').value;
-$('#addband').onclick=()=>{if(!V.videoWidth)return;const t=V.currentTime;blurs.push({band:1,y:.4,h:.12,s:t,e:t+ +$('#bdur').value,k:+$('#bstr').value});upd()};
+$('#addband').onclick=()=>{if(!V.videoWidth)return;const t=V.currentTime;blurs.push({band:1,y:.4,h:.12,...blurSpan(t),k:+$('#bstr').value});upd()};
 $('#rlogo').onclick=()=>{logo=null;$('#logo').value='';$('#rlogo').disabled=true};
 
 const SEG=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'word'}):null,tok=l=>SEG?[...SEG.segment(l)].map(x=>x.segment):/[\u1000-\u109f]/.test(l)?l.split(/(?=[\u1000-\u102a\u103f\u104c-\u104f](?![\u103a\u1039])|\s)/):l.split(/(\s+)/);
@@ -472,22 +547,26 @@ $('#seek').oninput=e=>{V.currentTime=e.target.value/1000*V.duration};
 $('#logo').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{logo=i;$('#rlogo').disabled=false};i.src=URL.createObjectURL(f)};
 const pt=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}};
 let drag=null;
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);const p=pt(e);if(logo){const w=$('#lsz').value/100,h=w*logo.height/logo.width*cv.width/cv.height;if(p.x>=lpos.x&&p.x<=lpos.x+w&&p.y>=lpos.y&&p.y<=lpos.y+h){drag={k:'logo',dx:p.x-lpos.x,dy:p.y-lpos.y};return}}const t=V.currentTime,bi=mode()==='band'?blurs.findIndex(b=>b.band&&t>=b.s&&t<=b.e&&p.y>=b.y&&p.y<=b.y+b.h):-1;if(bi>=0){drag={k:'band',b:blurs[bi],dy:p.y-blurs[bi].y};return}drag={k:'blur',x:p.x,y:p.y,cur:p}};
-cv.onpointermove=e=>{if(!drag)return;const p=pt(e);if(drag.k==='logo'){lpos={x:p.x-drag.dx,y:p.y-drag.dy}}else if(drag.k==='band'){drag.b.y=Math.min(1-drag.b.h,Math.max(0,p.y-drag.dy))}else drag.cur=p};
-cv.onpointerup=()=>{if(drag&&drag.k==='blur'){const a=drag,w=Math.abs(a.cur.x-a.x),h=Math.abs(a.cur.y-a.y),t=V.currentTime,band=mode()==='band';if(band?h>.02:w>.02&&h>.02){blurs.push(band?{band:1,y:Math.min(a.y,a.cur.y),h,s:t,e:t+ +$('#bdur').value,k:+$('#bstr').value}:{x:Math.min(a.x,a.cur.x),y:Math.min(a.y,a.cur.y),w,h,s:t,e:t+ +$('#bdur').value,k:+$('#bstr').value});upd()}}if(drag&&drag.k==='band')upd();drag=null};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);const p=pt(e);if(logo){const w=$('#lsz').value/100,h=w*logo.height/logo.width*cv.width/cv.height;if(p.x>=lpos.x&&p.x<=lpos.x+w&&p.y>=lpos.y&&p.y<=lpos.y+h){drag={k:'logo',dx:p.x-lpos.x,dy:p.y-lpos.y};return}}if(!e.shiftKey&&subBox&&p.x>=subBox.x0&&p.x<=subBox.x1&&p.y>=subBox.y0&&p.y<=subBox.y1){drag={k:'sub',dx:p.x-spos.x,dy:p.y-spos.y};return}const t=V.currentTime,bi=mode()==='band'?blurs.findIndex(b=>b.band&&(b.whole||t>=b.s&&t<=b.e)&&p.y>=b.y&&p.y<=b.y+b.h):-1;if(bi>=0){drag={k:'band',b:blurs[bi],dy:p.y-blurs[bi].y};return}drag={k:'blur',x:p.x,y:p.y,cur:p}};
+cv.onpointermove=e=>{if(!drag){hoverCursor(e);return}const p=pt(e);if(drag.k==='logo'){lpos={x:p.x-drag.dx,y:p.y-drag.dy}}else if(drag.k==='band'){drag.b.y=Math.min(1-drag.b.h,Math.max(0,p.y-drag.dy))}else if(drag.k==='sub'){setSpos(p.x-drag.dx,p.y-drag.dy)}else drag.cur=p};
+cv.onpointerup=()=>{if(drag&&drag.k==='blur'){const a=drag,w=Math.abs(a.cur.x-a.x),h=Math.abs(a.cur.y-a.y),t=V.currentTime,band=mode()==='band';if(band?h>.02:w>.02&&h>.02){blurs.push(band?{band:1,y:Math.min(a.y,a.cur.y),h,...blurSpan(t),k:+$('#bstr').value}:{x:Math.min(a.x,a.cur.x),y:Math.min(a.y,a.cur.y),w,h,...blurSpan(t),k:+$('#bstr').value});upd()}}if(drag&&drag.k==='band')upd();drag=null};
 
 function wrap(t,mw){const out=[];t.split('\n').forEach(line=>{let cur='';for(const w of tok(line)){if(cx.measureText(cur+w).width>mw&&cur){out.push(cur.trim());cur=w}else cur+=w}out.push(cur.trim())});return out}
 function paint(t,pv){const W=cv.width,H=cv.height;cx.filter='none';cx.drawImage(V,0,0,W,H);
- for(const b of blurs)if(t>=b.s&&t<=b.e){const bx=b.band?0:b.x,bw=b.band?1:b.w,bh=b.band?Math.min(b.h,1-b.y):b.h;cx.save();cx.beginPath();cx.rect(bx*W,b.y*H,bw*W,bh*H);cx.clip();cx.filter=`blur(${b.k*W/640}px)`;cx.drawImage(V,0,0,W,H);cx.restore()}
+ for(const b of blurs)if(b.whole||t>=b.s&&t<=b.e){const bx=b.band?0:b.x,bw=b.band?1:b.w,bh=b.band?Math.min(b.h,1-b.y):b.h;cx.save();cx.beginPath();cx.rect(bx*W,b.y*H,bw*W,bh*H);cx.clip();cx.filter=`blur(${b.k*W/640}px)`;cx.drawImage(V,0,0,W,H);cx.restore()}
  cx.filter='none';
  if(pv&&drag&&drag.k==='blur'){const bd=mode()==='band';cx.strokeStyle='#3b82f6';cx.lineWidth=2;cx.strokeRect(bd?0:drag.x*W,drag.y*H,bd?W:(drag.cur.x-drag.x)*W,(drag.cur.y-drag.y)*H)}
  if(logo){const w=$('#lsz').value/100*W,h=w*logo.height/logo.width;cx.globalAlpha=$('#lop').value/100;cx.drawImage(logo,lpos.x*W,lpos.y*H,w,h);cx.globalAlpha=1}
  const ci=!pv&&!$('#burn').checked?-1:cues.findIndex(q=>t>=q.s&&t<q.e&&(pv||!PH.test(q.t)));
- if(ci>=0){const q=cues[ci],fs=$('#fs').value/100*H;cx.font=`700 ${fs}px ${stack()}`;cx.textAlign='center';cx.textBaseline='bottom';const L=wrap(q.t,W*.88),mmy=MM.test(q.t),lh=fs*(mmy?1.75:1.4);
-  L.forEach((ln,i)=>{const y=H*(mmy?.92:.94)-(L.length-1-i)*lh,x=W/2;if(+$('#bo').value>0){const w=cx.measureText(ln).width+fs*.6;cx.globalAlpha=$('#bo').value/100;cx.fillStyle=$('#bc').value;const m=cx.measureText(ln),up=Math.max(fs*1.05,m.actualBoundingBoxAscent+fs*.1),dn=Math.max(fs*.2,m.actualBoundingBoxDescent+fs*.08);cx.fillRect(x-w/2,y-up,w,up+dn);cx.globalAlpha=1}
+ subBox=null;const ghost=pv&&ci<0&&performance.now()<posUi,qq=ci>=0?cues[ci]:ghost?{t:(cues.find(c=>c.t.trim()&&!PH.test(c.t))||{t:'မင်္ဂလာပါ'}).t}:null;
+ if(qq){const q=qq,fs=$('#fs').value/100*H;cx.font=`700 ${fs}px ${stack()}`;cx.textAlign='center';cx.textBaseline='bottom';const L=wrap(q.t,W*.88),lh=fs*(MM.test(q.t)?1.75:1.4),bw=Math.max(1,...L.map(l=>cx.measureText(l).width)),pad=fs*.5,
+  x=bw+2*pad>=W?W/2:clamp(spos.x*W,bw/2+pad,W-bw/2-pad),top=(L.length-1)*lh+fs*1.1,Y0=clamp(spos.y*H,Math.min(top,H),H-fs*.2);
+  L.forEach((ln,i)=>{const y=Y0-(L.length-1-i)*lh;if(+$('#bo').value>0){const w=cx.measureText(ln).width+fs*.6;cx.globalAlpha=$('#bo').value/100;cx.fillStyle=$('#bc').value;const m=cx.measureText(ln),up=Math.max(fs*1.05,m.actualBoundingBoxAscent+fs*.1),dn=Math.max(fs*.2,m.actualBoundingBoxDescent+fs*.08);cx.fillRect(x-w/2,y-up,w,up+dn);cx.globalAlpha=1}
    if($('#sh').checked){cx.shadowColor='#000c';cx.shadowBlur=fs*.15;cx.shadowOffsetY=fs*.06}
    const ow=+$('#ow').value;if(ow>0){cx.lineWidth=ow*Math.min(W,H*16/9)/640;cx.lineJoin='round';cx.strokeStyle=$('#oc').value;cx.strokeText(ln,x,y)}cx.shadowColor='transparent';cx.fillStyle=$('#fc').value;cx.fillText(ln,x,y)});
-  if(ci!==lastCue&&$('#dub').checked&&!V.paused&&!exporting&&!fastBusy)speak(q)}
+  if(pv){subBox={x0:(x-bw/2-pad)/W,x1:(x+bw/2+pad)/W,y0:(Y0-top)/H,y1:(Y0+fs*.2)/H};
+   if(drag&&drag.k==='sub'){cx.save();cx.setLineDash([8,6]);cx.lineWidth=2;cx.strokeStyle='#3b82f6';cx.strokeRect(subBox.x0*W,subBox.y0*H,(subBox.x1-subBox.x0)*W,(subBox.y1-subBox.y0)*H);if(snapOn){cx.beginPath();cx.moveTo(W/2,0);cx.lineTo(W/2,H);cx.stroke()}cx.restore()}}
+  if(ci>=0&&ci!==lastCue&&$('#dub').checked&&!V.paused&&!exporting&&!fastBusy)speak(q)}
  lastCue=ci;
 }
 function draw(){const t=V.currentTime;if(V.videoWidth&&!fastBusy){paint(t,1);if(!V.paused&&t>=tout){V.pause();if(!exporting)V.currentTime=tin}
@@ -639,21 +718,6 @@ async function translateList(list,targetLang){
  return translateFallbackMyMemory(list,targetLang);
 }
 
-async function ai(btn,st,prompt,fn){
- const gkey=getGeminiKey();
- if(gkey){
-  btn.disabled=true;st.textContent='Working with Gemini…';
-  try{await fn({
-   json:async p=>JSON.parse(await callGemini([{text:p}],{jsonMode:true})),
-   stream:async(p,onText)=>{await callGemini([{text:p}],{onStream:t=>onText({text:t})})}
-  });st.textContent='Done.'}catch(e){st.textContent='Failed: '+(e.message||e)}
-  btn.disabled=false;return;
- }
- const s=hosted()?await window.claude.use('sample'):null;
- if(!s){st.textContent='Add a Gemini API Key in the API Keys tab for script generation (or open on claude.ai).';return}
- btn.disabled=true;st.textContent='Working…';try{await fn(s);st.textContent='Done.'}catch(e){st.textContent=e.code==='not_granted'?'Permission denied.':'Failed: '+(e.message||e.code)}btn.disabled=false
-}
-
 $('#tgo').onclick=()=>{const src=$('#srtx').value.trim(),c=parseSrt(src);if(!c.length){$('#ts').textContent='Add valid SRT first.';return}
  const btn=$('#tgo'),st=$('#ts');btn.disabled=true;st.textContent='Translating…';
  (async()=>{try{const targetLang=$('#lang').value;await translateList(c,targetLang);cues=c;$('#srtx').value=toSrt();if(targetLang==='Burmese'){$('#font').value='Noto Sans Myanmar';await ensureFont()}st.textContent='Done.'}catch(e){st.textContent='Failed: '+(e.message||e)}btn.disabled=false})()};
@@ -744,9 +808,4 @@ $('#gen').onclick=async()=>{if(!srcFile||fastBusy||exporting){$('#gs').textConte
  }catch(e){st(e.message||String(e))}
  $('#gen').disabled=false};
 
-$('#sgo').onclick=()=>{const m=$('#mv').value.trim();if(!m)return;ai($('#sgo'),$('#ss'),0,async s=>{
- const prompt=`Write a YouTube/TikTok movie recap package in ${$('#sl').value} for: ${m}\nGive 3 distinct hooks (first 3 seconds), then a timed recap script in short narration paragraphs with [00:00] markers. Do not invent plot facts you are unsure about; say so if the title is unfamiliar and work from the notes given.`;
- if(s.stream)await s.stream(prompt,({text})=>{$('#sout').value=text});
- else await s(prompt,{onText:({text})=>{$('#sout').value=text}});
-})};
 </script></body></html>
